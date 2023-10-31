@@ -85,7 +85,7 @@ export default function Map() {
     camera.matrixAutoUpdate = false;
 
     // Initialize a WebXR session using "immersive-ar".
-    const session = await navigator.xr.requestSession("immersive-ar");
+    const session = await navigator.xr.requestSession("immersive-ar", { optionalFeatures: [ 'local-floor', 'bounded-floor', 'hand-tracking', 'layers' ] });
     session.updateRenderState({
       baseLayer: new XRWebGLLayer(session, gl),
     });
